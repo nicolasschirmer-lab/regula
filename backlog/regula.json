@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "revision": 41,
+  "observedOn": "2026-12-31",
+  "sourceBlob": "54262c81a4ec3aadb9977aa3006b865f6aa029ee",
+  "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/data/portfolio-registry.js",
+  "project": {
+    "id": "regula",
+    "name": "Regula",
+    "coverage": "documented",
+    "items": [
+      {
+        "ref": "REG-001",
+        "title": "Référencer une source et figer son contenu",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "ID unique, date, nature, URI, empreinte et rejet hors liste"
+      },
+      {
+        "ref": "REG-002",
+        "title": "Versionner les règles",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Mutation interdite, dates effectives, coexistence historique et remplacement explicite"
+      },
+      {
+        "ref": "REG-003",
+        "title": "Workflow de qualification",
+        "priority": "P0",
+        "status": "Prototype réalisé, identités fictives",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Aucune exécution avant proposition, tests et approbation indépendante"
+      },
+      {
+        "ref": "REG-004",
+        "title": "Moteur d'exécution déterministe",
+        "priority": "P0",
+        "status": "Démo réalisée",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Comparaison exacte, unités explicites, réponse indéterminée si absence de règle/donnée"
+      },
+      {
+        "ref": "REG-005",
+        "title": "Analyse d'impact",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Retour des règles et applications dépendantes d'une preuve"
+      },
+      {
+        "ref": "REG-006",
+        "title": "Registre durable",
+        "priority": "P0",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Relecture/rejeu, sauvegarde, migrations, contrôle de concurrence et intégrité"
+      },
+      {
+        "ref": "REG-007",
+        "title": "Connecteurs de publications",
+        "priority": "P0",
+        "status": "Prototype : 4 pages accessibles + canal LEGI open data validé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Import autorisé, conservation source brute, empreinte, dédoublonnage, erreurs, retries"
+      },
+      {
+        "ref": "REG-008",
+        "title": "Veille et différentiel",
+        "priority": "P0",
+        "status": "Partiel : empreintes, alertes, fraîcheur et dates LEGI ; interprétation non validée",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Détecter un changement, version et date de publication, alerte d'obsolescence, aucune activation implicite"
+      },
+      {
+        "ref": "REG-009",
+        "title": "Habilitations et preuve d'approbation",
+        "priority": "P0",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Séparation des rôles authentifiés, journal durable, requalification"
+      },
+      {
+        "ref": "REG-010",
+        "title": "Référentiel crédit",
+        "priority": "P0",
+        "status": "À spécifier avec référent",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Règles documentées et validées: périmètre, exclusions, dates, sources primaires, calculs et tests frontières"
+      },
+      {
+        "ref": "REG-011",
+        "title": "Référentiel frais bancaires",
+        "priority": "P0",
+        "status": "À spécifier avec référent",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Distinguer plafonds réglementaires et grilles contractuelles, contrôler typologie et bénéficiaires"
+      },
+      {
+        "ref": "REG-012",
+        "title": "Adaptateur Maestro",
+        "priority": "P1",
+        "status": "À intégrer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Contrats d'événements, idempotence, reprise, métriques, routage aux agents"
+      },
+      {
+        "ref": "REG-013",
+        "title": "BA Assistant",
+        "priority": "P1",
+        "status": "À intégrer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Créer fiches projet/exigences, liens aux sources, tests, anomalies, statut"
+      },
+      {
+        "ref": "REG-014",
+        "title": "Éclaireur / Sentinelle",
+        "priority": "P1",
+        "status": "À intégrer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Envoi des scénarios, preuve d'exécution, validation GO/NO-GO, traçabilité"
+      },
+      {
+        "ref": "REG-015",
+        "title": "Affacturage / e-invoicing",
+        "priority": "P1",
+        "status": "À spécifier",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Nouvelles familles qualifiées sans modifier le noyau"
+      },
+      {
+        "ref": "REG-016",
+        "title": "Portail de veille",
+        "priority": "P1",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Filtres, alertes, diff, dates, export et lecture du référentiel"
+      },
+      {
+        "ref": "REG-017",
+        "title": "Sécurité, RGPD, disponibilité",
+        "priority": "P1",
+        "status": "À qualifier",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Protection des données, permissions, sauvegardes, gestion d'erreur, niveau de service"
+      },
+      {
+        "ref": "REG-018",
+        "title": "Commercialisation",
+        "priority": "P2",
+        "status": "À étudier",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md",
+        "criteria": "Analyse juridique, marché, coûts, modèle tarifaire et pilote"
+      },
+      {
+        "ref": "REG-019",
+        "title": "Journal de veille persistant, dédoublonnage des snapshots, verrou et intégrité",
+        "priority": "P0",
+        "status": "Prototype testé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-020",
+        "title": "Connecteur PISTE/JORF structuré : accès autorisé, identifiant texte/version, quotas, pagination et tests",
+        "priority": "P0",
+        "status": "Alternative DILA LEGI opérationnelle ; JORF et PISTE restent à développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-021",
+        "title": "Différentiel juridique structuré et qualification des faux positifs de présentation",
+        "priority": "P0",
+        "status": "Partiel : différentiel textuel LEGI en revue, pas d’interprétation juridique",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-022",
+        "title": "Planification, suivi des échecs, rétention, exploitation et monitoring",
+        "priority": "P1",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-023",
+        "title": "Recette de collecte HTTP réelle sur chacune des sources et traitement des redirections",
+        "priority": "P0",
+        "status": "Partiel : 4/6 OK, deux HTTP 403 Légifrance",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-024",
+        "title": "Import sécurisé DILA LEGI et rapprochement des versions",
+        "priority": "P0",
+        "status": "Prototype testé réel",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-025",
+        "title": "Rattachement des actes JORF, preuve de publication, dispositions transitoires et exceptions",
+        "priority": "P0",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-026",
+        "title": "Fonds de référence et suivi chronologique des deltas : manifestes, historique des versions, fraîcheur et rejouabilité",
+        "priority": "P0",
+        "status": "Partiel : SQLite, historique et rejeu des deltas importés ; fonds de référence à constituer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-027",
+        "title": "File de revue durable, qualification des conflits, recodifications, fins/abrogations et suppressions de données",
+        "priority": "P0",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-028",
+        "title": "Export des brouillons d'exigences/tests à BA Assistant et événements Maestro ; routage métier fin",
+        "priority": "P1",
+        "status": "Candidats JSON prêts, intégration à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-029",
+        "title": "Schéma versionné et import transactionnel des archives/observations",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-030",
+        "title": "Consultation à une date documentaire et une date de connaissance, historique et preuve",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-031",
+        "title": "Détection des conflits d'archives/version, rapprochements cumulés sans activation",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-032",
+        "title": "Vérification intégrité et sauvegarde/restauration SQLite",
+        "priority": "P0",
+        "status": "Prototype réalisé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-033",
+        "title": "Automatisation des manifestes/deltas, contrôle des lacunes, stratégie de chargement initial, rétention",
+        "priority": "P0",
+        "status": "Partiel : découverte et rattrapage borné ; fonds global et planification à traiter",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-034",
+        "title": "API et revue métier durable, intégration BA/agents et habilitations",
+        "priority": "P1",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-035",
+        "title": "Découverte du répertoire DILA, manifeste horodaté, intégrité",
+        "priority": "P0",
+        "status": "Prototype testé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-036",
+        "title": "Rapprochement visible/importé, trous connus et rapports de fraîcheur",
+        "priority": "P0",
+        "status": "Prototype testé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-037",
+        "title": "Récupération bornée, reprise, erreurs et absence de doublons",
+        "priority": "P0",
+        "status": "Prototype testé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-038",
+        "title": "Migration SQLite explicite, journal durable",
+        "priority": "P0",
+        "status": "Prototype testé",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-039",
+        "title": "Contrat JSON d’événement Maestro et suivi des exécutions",
+        "priority": "P1",
+        "status": "Préparé, non intégré",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-040",
+        "title": "Chargement initial segmenté du fonds LEGI, suivi des rétentions et couverture par code, stratégie de niveau de service",
+        "priority": "P0",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-041",
+        "title": "Planification effective, supervision et déploiement privé",
+        "priority": "P1",
+        "status": "À développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "REG-042",
+        "title": "Requalification traçable des archives partielles, périodes incohérentes, preuve JORF, réanalyse sans rétroactivité des dates de connaissance",
+        "priority": "P0",
+        "status": "Bloquant : 41 rejets réels",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/07ec0e73ee546fc09f177ba2c7fb9fa3f76b3343/regula/BACKLOG.md"
+      },
+      {
+        "ref": "AUD-REGULA-1",
+        "title": "Qualification des règles réglementaires",
+        "priority": "P1",
+        "status": "À cadrer / développer — préconisation audit",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+        "criteria": "Source officielle, date effective et validation indépendante"
+      },
+      {
+        "ref": "AUD-REGULA-2",
+        "title": "Exploitation durable du corpus",
+        "priority": "P0",
+        "status": "À cadrer / développer — préconisation audit",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/21",
+        "criteria": "Import rejouable, sauvegarde et alertes de fraîcheur"
+      },
+      {
+        "ref": "DS-003",
+        "title": "Adoption du Design System commun",
+        "priority": "P1",
+        "status": "À cadrer / développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/24",
+        "roadmapSprint": 6,
+        "criteria": "Audit applicabilité, tokens et composants partagés, identité visuelle adaptable, accessibilité, responsive, mode sombre, tests visuels et IQC ; dérogation motivée si nécessaire.",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "TECH-ANG-008",
+        "title": "Migration frontend Angular / TypeScript",
+        "priority": "P2",
+        "status": "À cadrer / développer",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/issues/22",
+        "roadmapSprint": 6,
+        "criteria": "Audit applicabilité, migration incrémentale, Design System, parité fonctionnelle, benchmarks IQC, rollback, Go Sentinelle ; dérogation motivée par Architecte si contre-indication.",
+        "owner": "Architecte"
+      },
+      {
+        "ref": "SEC-PQC-009",
+        "title": "Veille ANSSI et NIST via Regula",
+        "priority": "P2",
+        "roadmapSprint": 1,
+        "criteria": "Sources officielles datées et suivi des changements.",
+        "status": "À faire — préconisation validée",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md"
+      },
+      {
+        "ref": "DOC-PQC-009",
+        "title": "Registre de veille normative",
+        "priority": "P2",
+        "status": "À produire",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/209c02bf0e806d1365772c92047c14b955a6904f/docs/architecture/ADR-PQC-001.md",
+        "roadmapSprint": 1,
+        "criteria": "Livrable associé à SEC-PQC-009 ; revue et versionnement requis."
+      },
+      {
+        "ref": "REG-CRYPTO-001",
+        "title": "MiCA, agréments PSCA et mesures transitoires",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, ESMA, AMF, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-002",
+        "title": "Stablecoins EMT/ART, réserves et remboursement",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-003",
+        "title": "LCB-FT, Travel Rule, sanctions et transferts",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, EBA, AMLA, GAFI, Tracfin ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-004",
+        "title": "Paiements, monnaie électronique et articulation PSD2/évolutions",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, EBA, ACPR ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-005",
+        "title": "Tokenisation, instruments financiers et régime pilote DLT",
+        "priority": "P1",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-006",
+        "title": "Fiscalité, déclarations, DAC8 et CARF",
+        "priority": "P1",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : DGFiP, BOFiP, EUR-Lex, OCDE ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-007",
+        "title": "Conservation, clés, ségrégation et insolvabilité",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, ESMA, AMF ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-008",
+        "title": "DORA, cybersécurité et crypto-agilité",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : EUR-Lex, autorités européennes, ANSSI, NIST ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-009",
+        "title": "DeFi, staking, lending, NFT et qualification au cas par cas",
+        "priority": "P1",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : ESMA, EBA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-010",
+        "title": "Abus de marché, publicité et protection des clients",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : ESMA, AMF, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-011",
+        "title": "RGPD, eIDAS et preuves blockchain",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : CNIL, CEPD, EUR-Lex ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-012",
+        "title": "Veille internationale et restrictions territoriales",
+        "priority": "P1",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : FSB, BIS, IOSCO, GAFI, autorités nationales ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "REG-CRYPTO-013",
+        "title": "Analyse d’impact Nexus, Cash Control et portefeuille",
+        "priority": "P0",
+        "status": "Validé PO — collecte et qualification à réaliser",
+        "criteria": "Sources officielles : Regula, BA Assistant, Sentinelle ; dates, statut juridique, preuve et analyse d’impact revue.",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/452e65e8a8913e7010b9838c3c1eaf0622b48917/docs/architecture/REGULA-CRYPTO-WATCH.md"
+      },
+      {
+        "ref": "TECH-REG-001",
+        "title": "Migration progressive PostgreSQL",
+        "priority": "P0",
+        "roadmapSprint": 1,
+        "criteria": "Migration rejouable SQLite, parité, rollback, isolation",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-002",
+        "title": "Archivage original compatible S3",
+        "priority": "P0",
+        "roadmapSprint": 1,
+        "criteria": "Empreintes, provenance, droits de réutilisation, rétention",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-003",
+        "title": "Versionnement bitemporel",
+        "priority": "P0",
+        "roadmapSprint": 1,
+        "criteria": "Dates effectives et connaissance, tests historiques",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-004",
+        "title": "Recherche hybride PostgreSQL FTS et pgvector",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Benchmark pertinence, citations, filtres temporels",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-005",
+        "title": "Assistant RAG réglementaire",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Citations vérifiables, abstention, protection injection, coûts",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-006",
+        "title": "Graphe de dépendances réglementaires",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Liens versionnés et analyse impact explicable",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-007",
+        "title": "Sauvegarde et restauration",
+        "priority": "P0",
+        "roadmapSprint": 1,
+        "criteria": "Restauration testée, chiffrement, objectifs RPO/RTO",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "TECH-REG-008",
+        "title": "Ancrage facultatif Nexus",
+        "priority": "P2",
+        "roadmapSprint": 3,
+        "criteria": "Simulation sans frais, confidentialité, preuve indépendante",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-001",
+        "title": "Recherche réglementaire intelligente",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Recherche par concept, juridiction, date, article",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-002",
+        "title": "Chat réglementaire spécialisé",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Réponses sourcées, limites explicites, revue métier",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-003",
+        "title": "Veille personnalisée",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Filtres client, alertes dédupliquées, fraîcheur",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-004",
+        "title": "Comparateur réglementaire",
+        "priority": "P1",
+        "roadmapSprint": 2,
+        "criteria": "Diff avant/après, dates, exceptions, revue",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-005",
+        "title": "Contrôle automatisé de conformité",
+        "priority": "P0",
+        "roadmapSprint": 2,
+        "criteria": "Règles approuvées uniquement, tests frontières, indéterminé",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-006",
+        "title": "Analyse impact SI et intégration agents",
+        "priority": "P1",
+        "roadmapSprint": 3,
+        "criteria": "Candidats BA, traçabilité Maestro, qualification Sentinelle",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-COM-007",
+        "title": "API Regulatory Data as a Service",
+        "priority": "P1",
+        "roadmapSprint": 3,
+        "criteria": "API versionnée, quotas, isolation, licences, pilote",
+        "status": "Validé PO — à réaliser",
+        "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      }
+    ],
+    "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
+  }
+}
