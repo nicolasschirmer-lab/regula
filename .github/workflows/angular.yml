@@ -42,3 +42,23 @@ jobs:
           report = json.loads(Path("apps/console/test-results/sentinelle-browser.json").read_text())
           print("SENTINELLE browser gate:", verify_browser(policy, report))
           PY
+      - name: Record qualification provenance
+        working-directory: .
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          p = Path("apps/console/test-results/sentinelle-browser.json")
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() == os.environ["GITHUB_SHA"]
+          engine = subprocess.check_output(["git","-C","qualification-engine","rev-parse","HEAD"],text=True).strip()
+          assert engine == "8b5f169ab618e47093dd8d97d704defdef0b245e"
+          p.with_name("provenance.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"engine":engine,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regula-browser-evidence
+          path: |
+            apps/console/test-results/sentinelle-browser.json
+            apps/console/test-results/provenance.json
+          if-no-files-found: error
+          retention-days: 7
