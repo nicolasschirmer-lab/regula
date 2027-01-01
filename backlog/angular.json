@@ -6,8 +6,15 @@
       "title": "Initialisation Angular TypeScript",
       "sprint": "S0",
       "priority": "P0",
-      "status": "planned",
-      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion"
+      "status": "in-progress",
+      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+      "evidence": {
+        "candidate": "fd2b1082164b489496cd37d2a20cb49a08e6389f",
+        "angularRun": 53165765795,
+        "regressionRun": 53165765701,
+        "conclusion": "success",
+        "remaining": "Browser smoke test and independent SENTINELLE qualification"
+      }
     },
     {
       "ref": "REG-ANG-002",
