@@ -6,7 +6,7 @@
       "title": "Initialisation Angular TypeScript",
       "sprint": "S0",
       "priority": "P0",
-      "status": "in-progress",
+      "status": "done",
       "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
       "evidence": {
         "candidate": "eb773afdc85a16cfd3b2717550a07458b45a2ea1",
@@ -16,7 +16,8 @@
         "sentinelleBrowser": "success",
         "provenanceRecord": "success",
         "artifactUpload": "success",
-        "remaining": "Independent verification of archived artifact and global verdict"
+        "remaining": "None for scoped technical acceptance; no promotion",
+        "verdict": "PASS scoped Angular foundation"
       }
     },
     {
