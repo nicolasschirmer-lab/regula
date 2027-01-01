@@ -40,8 +40,15 @@
       "title": "API REST OpenAPI",
       "sprint": "S0",
       "priority": "P0",
-      "status": "in-progress",
-      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion"
+      "status": "done",
+      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+      "evidence": {
+        "candidate": "311f761b1692d775688953aa682270ca53ecd4fd",
+        "run": 53170069466,
+        "artifact": 18413463016,
+        "verdict": "PASS scoped public API",
+        "sentinelle": "5042817c6aaacee79c2324ecc06667dc4a9250a9"
+      }
     },
     {
       "ref": "REG-ANG-004",
