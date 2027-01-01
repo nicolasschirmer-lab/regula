@@ -29,6 +29,29 @@ jobs:
           node --test --test-reporter=tap server.test.mjs > evidence/api.tap
           cat evidence/api.tap
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("evidence/api.tap"); pathlib.Path("evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
+      - uses: actions/checkout@v4
+        with:
+          repository: nicolasschirmer-lab/sentinelle
+          ref: 301523e42c756cb9c7e5ce8f145bce726a32a263
+          path: qualification-engine
+          persist-credentials: false
+      - name: SENTINELLE API qualification
+        working-directory: .
+        run: |
+          test "$(git -C qualification-engine rev-parse HEAD)" = "301523e42c756cb9c7e5ce8f145bce726a32a263"
+          PYTHONPATH=qualification-engine python - <<'PY'
+          import hashlib,json,os,pathlib
+          from sentinelle.node_tap import verify_node_tap
+          root=pathlib.Path("api/evidence")
+          raw=(root/"api.tap").read_bytes()
+          manifest=json.loads((root/"manifest.json").read_text())
+          if manifest != {"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(raw).hexdigest()}:
+              raise SystemExit("Evidence provenance mismatch")
+          policy=json.loads(pathlib.Path("qualification-engine/profiles/regula-api-policy.json").read_text())
+          cases=verify_node_tap(raw.decode("utf-8"),policy["cases"])
+          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"301523e42c756cb9c7e5ce8f145bce726a32a263"}))
+          print("SENTINELLE PASS",cases)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: regula-api-evidence
