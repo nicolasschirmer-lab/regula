@@ -31,7 +31,11 @@ jobs:
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("security-evidence/security.tap"); pathlib.Path("security-evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
       - name: REGULA Citadel contract tests
         working-directory: api
-        run: node --test citadel-provider.test.mjs citadel-transport.test.mjs membership-store.test.mjs citadel-access.test.mjs
+        run: |
+          mkdir -p integration-evidence
+          node --test --test-reporter=tap citadel-provider.test.mjs citadel-transport.test.mjs membership-store.test.mjs citadel-access.test.mjs > integration-evidence/integration.tap
+          cat integration-evidence/integration.tap
+          python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("integration-evidence/integration.tap"); pathlib.Path("integration-evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
       - name: REGULA API boundary tests
         working-directory: api
         run: |
@@ -95,5 +99,34 @@ jobs:
         with:
           name: regula-security-evidence
           path: api/security-evidence/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/checkout@v4
+        with:
+          repository: nicolasschirmer-lab/sentinelle
+          ref: 8494d76fdef3a449c324f97e922add9ed1551b7b
+          path: integration-qualification-engine
+          persist-credentials: false
+      - name: SENTINELLE simulated integration qualification
+        working-directory: .
+        run: |
+          test "$(git -C integration-qualification-engine rev-parse HEAD)" = "8494d76fdef3a449c324f97e922add9ed1551b7b"
+          PYTHONPATH=integration-qualification-engine python - <<'PY'
+          import hashlib,json,os,pathlib
+          from sentinelle.node_tap import verify_node_tap
+          root=pathlib.Path("api/integration-evidence")
+          raw=(root/"integration.tap").read_bytes()
+          manifest=json.loads((root/"manifest.json").read_text())
+          if manifest != {"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(raw).hexdigest()}:
+              raise SystemExit("Evidence provenance mismatch")
+          policy=json.loads(pathlib.Path("integration-qualification-engine/profiles/regula-citadel-integration-policy.json").read_text())
+          cases=verify_node_tap(raw.decode("utf-8"),policy["cases"])
+          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"8494d76fdef3a449c324f97e922add9ed1551b7b"}))
+          print("SENTINELLE PASS",cases)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regula-integration-evidence
+          path: api/integration-evidence/
           if-no-files-found: error
           retention-days: 7
