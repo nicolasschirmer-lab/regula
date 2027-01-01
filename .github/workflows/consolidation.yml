@@ -22,3 +22,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm run test:all
+      - name: REGULA API boundary tests
+        working-directory: api
+        run: node --test server.test.mjs
