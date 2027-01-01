@@ -33,7 +33,7 @@ jobs:
         working-directory: api
         run: |
           mkdir -p integration-evidence
-          node --test --test-reporter=tap citadel-provider.test.mjs citadel-transport.test.mjs membership-store.test.mjs citadel-access.test.mjs membership-persistence.test.mjs > integration-evidence/integration.tap
+          node --test --test-reporter=tap citadel-provider.test.mjs citadel-transport.test.mjs membership-store.test.mjs citadel-access.test.mjs membership-persistence.test.mjs membership-admin.test.mjs > integration-evidence/integration.tap
           cat integration-evidence/integration.tap
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("integration-evidence/integration.tap"); pathlib.Path("integration-evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
       - name: REGULA API boundary tests
@@ -43,9 +43,6 @@ jobs:
           node --test --test-reporter=tap server.test.mjs > evidence/api.tap
           cat evidence/api.tap
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("evidence/api.tap"); pathlib.Path("evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
-      - name: Membership administration tests
-        working-directory: api
-        run: node --test membership-admin.test.mjs
       - uses: actions/checkout@v4
         with:
           repository: nicolasschirmer-lab/sentinelle
@@ -107,13 +104,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: nicolasschirmer-lab/sentinelle
-          ref: e129b953b1ca15340981920952280704ce401ebc
+          ref: 08f451c9ea295e4e151680e5c89254e14af7add9
           path: integration-qualification-engine
           persist-credentials: false
       - name: SENTINELLE simulated integration qualification
         working-directory: .
         run: |
-          test "$(git -C integration-qualification-engine rev-parse HEAD)" = "e129b953b1ca15340981920952280704ce401ebc"
+          test "$(git -C integration-qualification-engine rev-parse HEAD)" = "08f451c9ea295e4e151680e5c89254e14af7add9"
           PYTHONPATH=integration-qualification-engine python - <<'PY'
           import hashlib,json,os,pathlib
           from sentinelle.node_tap import verify_node_tap
@@ -124,7 +121,7 @@ jobs:
               raise SystemExit("Evidence provenance mismatch")
           policy=json.loads(pathlib.Path("integration-qualification-engine/profiles/regula-citadel-integration-policy.json").read_text())
           cases=verify_node_tap(raw.decode("utf-8"),policy["cases"])
-          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"e129b953b1ca15340981920952280704ce401ebc"}))
+          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"08f451c9ea295e4e151680e5c89254e14af7add9"}))
           print("SENTINELLE PASS",cases)
           PY
       - uses: actions/upload-artifact@v4
