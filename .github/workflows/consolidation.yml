@@ -22,6 +22,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm run test:all
+      - name: REGULA authorization unit tests
+        working-directory: api
+        run: node --test authorization.test.mjs
       - name: REGULA API boundary tests
         working-directory: api
         run: |
