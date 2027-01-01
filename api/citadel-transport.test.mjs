@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCitadelTransport} from './citadel-transport.mjs';
+const endpoint='https://citadel.example/v1/internal/session/introspect',token='a'.repeat(43),serviceToken='service-secret';
+const make=(fetchImpl,patch={})=>createCitadelTransport({endpoint,serviceToken,fetchImpl,...patch});
+const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json'}});
+test('REG-TR-REQUEST-01',async()=>{const result=await make(async(url,opts)=>{assert.equal(url,endpoint);assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');assert.equal(opts.headers.authorization,'Bearer '+serviceToken);assert.deepEqual(JSON.parse(opts.body),{token});return json({version:1})})(token);assert.deepEqual(result,{status:200,body:{version:1}})});
+test('REG-TR-CONFIG-01',()=>{for(const bad of ['http://citadel.example/v1/internal/session/introspect',endpoint+'?x=1',endpoint+'#x','https://user@citadel.example/v1/internal/session/introspect'])assert.throws(()=>make(fetch,{endpoint:bad}));assert.throws(()=>make(fetch,{serviceToken:'bad\nsecret'}))});
+test('REG-TR-STATUS-01',async()=>{for(const status of [302,401,403,503])assert.equal(await make(async()=>json({},status))(token),null)});
+test('REG-TR-FORMAT-01',async()=>{assert.equal(await make(async()=>new Response('html'))(token),null);assert.equal(await make(async()=>new Response('{bad',{headers:{'content-type':'application/json'}}))(token),null)});
+test('REG-TR-SIZE-01',async()=>assert.equal(await make(async()=>json({data:'x'.repeat(8192)}))(token),null));
+test('REG-TR-ERROR-01',async()=>assert.equal(await make(async()=>{throw Error('network')})(token),null));
+test('REG-TR-ABORT-01',async()=>{const c=new AbortController();c.abort();let calls=0;assert.equal(await make(async()=>{calls++;return json({})})(token,{signal:c.signal}),null);assert.equal(calls,0)});
+test('REG-TR-TIMEOUT-01',async()=>{const keep=setTimeout(()=>{},100);try{assert.equal(await make(async(_,opts)=>new Promise((_,reject)=>opts.signal.addEventListener('abort',()=>reject(Error('timeout')),{once:true})),{timeoutMs:10})(token),null)}finally{clearTimeout(keep)}});
+test('REG-TR-TOKEN-01',async()=>{let calls=0;assert.equal(await make(async()=>{calls++;return json({})})('invalid'),null);assert.equal(calls,0)});
