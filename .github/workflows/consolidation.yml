@@ -104,13 +104,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: nicolasschirmer-lab/sentinelle
-          ref: 8494d76fdef3a449c324f97e922add9ed1551b7b
+          ref: 93c35edcb2ca3ea5f4be0ac21b91d30bb109d259
           path: integration-qualification-engine
           persist-credentials: false
       - name: SENTINELLE simulated integration qualification
         working-directory: .
         run: |
-          test "$(git -C integration-qualification-engine rev-parse HEAD)" = "8494d76fdef3a449c324f97e922add9ed1551b7b"
+          test "$(git -C integration-qualification-engine rev-parse HEAD)" = "93c35edcb2ca3ea5f4be0ac21b91d30bb109d259"
           PYTHONPATH=integration-qualification-engine python - <<'PY'
           import hashlib,json,os,pathlib
           from sentinelle.node_tap import verify_node_tap
@@ -121,7 +121,7 @@ jobs:
               raise SystemExit("Evidence provenance mismatch")
           policy=json.loads(pathlib.Path("integration-qualification-engine/profiles/regula-citadel-integration-policy.json").read_text())
           cases=verify_node_tap(raw.decode("utf-8"),policy["cases"])
-          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"8494d76fdef3a449c324f97e922add9ed1551b7b"}))
+          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"93c35edcb2ca3ea5f4be0ac21b91d30bb109d259"}))
           print("SENTINELLE PASS",cases)
           PY
       - uses: actions/upload-artifact@v4
