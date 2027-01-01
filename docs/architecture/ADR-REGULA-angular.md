@@ -1,0 +1,2 @@
+# ADR — REGULA Angular
+Sponsor : validé. Frontend Angular/TypeScript indépendant, API REST/OpenAPI Node.js 24 LTS, CITADEL pour identité et isolation, moteur JS migré progressivement vers TypeScript, Python LEGI conservé. SQLite local; PostgreSQL central à qualifier. Aucun accès direct UI aux bases. Règles non homologuées refusées. Tests de parité avant migration, qualification SENTINELLE, aucune fusion ni dépense sans autorisation applicable. Roadmap: backlog/angular.json. Statut: planifié, non implémenté.
