@@ -1,0 +1,3 @@
+# ADR REGULA API 001
+Status: accepted technical design, implementation pending.
+Node 24 REST API, OpenAPI 3.1, versioned /api/v1. Separate adapter for existing JS and Python engines; no direct browser database access. Initial endpoints GET /health/live and GET /api/v1/capabilities expose no tenant or regulatory data. Business endpoints remain disabled until CITADEL authentication and tenant isolation are qualified. No compliance verdict from unavailable or incomplete corpus. No external paid calls. Use deterministic JSON errors, bounded requests and no stack traces. Contract tests and independent Sentinelle qualification before promotion. No production deployment authorized.
