@@ -25,8 +25,15 @@
       "title": "Socle UX et navigation",
       "sprint": "S0",
       "priority": "P0",
-      "status": "in-progress",
-      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion"
+      "status": "done",
+      "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
+      "evidence": {
+        "candidate": "17c337efef8688c9a60afa4c5b51ffc9d6c87aaf",
+        "angularRun": 53166949122,
+        "regressionRun": 53166949109,
+        "artifact": 18413160507,
+        "verdict": "PASS scoped navigation"
+      }
     },
     {
       "ref": "REG-ANG-003",
