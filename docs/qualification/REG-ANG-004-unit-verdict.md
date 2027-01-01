@@ -1,0 +1,3 @@
+# REG-ANG-004 — Unit qualification
+
+PASS for 23 security unit scenarios with simulated identity providers; 7 API regression scenarios PASS. Candidate 7b20de0e731fc92d07f23474a75f09ff7204da89, run 53172817668, verifier 8b94f07bf4df2eceaa76351cb1746eb05902c35d for security. GitHub logs and artifact metadata checked. Security artifact 18414823436, archive SHA256 reported by GitHub ba8407590297ccc9b2ced52f67d849425fa9328e7b19e5db482a49c9f0b2b358. Archive bytes not independently inspected. Retention until 2027-01-08. No production identity verification, real CITADEL integration, database tenant isolation or HTTP business route qualification. PBI remains in progress; business routes disabled. No merge or deployment.
