@@ -112,6 +112,118 @@
       "priority": "P0",
       "status": "planned",
       "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-001",
+      "title": "Politique acquisition sélective et catalogue/corpus/archives",
+      "sprint": "S0",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-002",
+      "title": "Prévisualisation et validation des imports",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-003",
+      "title": "Résolution des dépendances réglementaires",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-004",
+      "title": "Contrôle de couverture et refus si corpus incomplet",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-005",
+      "title": "Synchronisation incrémentale et provenance",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-ACQ-006",
+      "title": "Qualification acquisition SENTINELLE et IQC",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-001",
+      "title": "Architecture hybride et interface interchangeable de modèles",
+      "sprint": "S0",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-002",
+      "title": "Classification sémantique et justification",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-003",
+      "title": "Extraction structurée obligations exceptions seuils délais",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-004",
+      "title": "Contrôle déterministe et renvois",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-005",
+      "title": "File de validation humaine et références écartées",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-006",
+      "title": "Corpus annoté et mesures rappel précision",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-007",
+      "title": "Contrôle financier MERCURE et refus par défaut",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-IA-008",
+      "title": "Qualification indépendante SENTINELLE et IQC",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées; provenance et couverture explicites; aucun coût sans sponsor"
     }
   ]
 }
