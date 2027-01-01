@@ -24,7 +24,7 @@ jobs:
       - run: npm run test:all
       - name: REGULA authorization unit tests
         working-directory: api
-        run: node --test authorization.test.mjs
+        run: node --test authorization.test.mjs identity-adapter.test.mjs
       - name: REGULA API boundary tests
         working-directory: api
         run: |
