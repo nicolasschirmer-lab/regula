@@ -9,12 +9,14 @@
       "status": "in-progress",
       "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
       "evidence": {
-        "candidate": "5d123e731c94b0afb0f4ae71aeff1b65597db454",
-        "angularRun": 53165900945,
-        "regressionRun": 53165900954,
+        "candidate": "eb773afdc85a16cfd3b2717550a07458b45a2ea1",
+        "angularRun": 53166420628,
+        "regressionRun": 53166420630,
         "conclusion": "success",
-        "browserStep": "success",
-        "remaining": "Independent SENTINELLE qualification"
+        "sentinelleBrowser": "success",
+        "provenanceRecord": "success",
+        "artifactUpload": "success",
+        "remaining": "Independent verification of archived artifact and global verdict"
       }
     },
     {
