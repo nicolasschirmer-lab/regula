@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCitadelProvider} from './citadel-provider.mjs';
+const token='a'.repeat(43),subject='citadel:'+'b'.repeat(64),principal={subjectId:subject,central:true,mfaVerified:true,expiresAt:2000};
+const response={status:200,body:{version:1,principal}};
+const memberships=[{tenant:'a',active:true,permissions:['corpus:read']}];
+const provider=(patch={})=>createCitadelProvider({introspect:async()=>response,loadMemberships:async s=>{assert.equal(s,subject);return memberships},now:()=>1000,...patch});
+test('REG-CIT-VALID-01',async()=>assert.deepEqual(await provider()(token),{verified:true,revoked:false,subject,memberships}));
+for(const [id,p] of [['MFA',{mfaVerified:false}],['CENTRAL',{central:false}],['EXPIRY',{expiresAt:1000}],['SUBJECT',{subjectId:'fake'}]])test('REG-CIT-'+id+'-01',async()=>assert.equal(await provider({introspect:async()=>({status:200,body:{version:1,principal:{...principal,...p}}})})(token),null));
+test('REG-CIT-STATUS-01',async()=>{for(const status of [400,401,403,503])assert.equal(await provider({introspect:async()=>({...response,status})})(token),null)});
+test('REG-CIT-VERSION-01',async()=>assert.equal(await provider({introspect:async()=>({...response,body:{...response.body,version:2}})})(token),null));
+test('REG-CIT-STORE-01',async()=>assert.equal(await provider({loadMemberships:async()=>{throw Error('offline')}})(token),null));
+test('REG-CIT-LATE-EXPIRY-01',async()=>{let time=1000;assert.equal(await provider({now:()=>time,loadMemberships:async()=>{time=2000;return memberships}})(token),null)});
+test('REG-CIT-TOKEN-01',async()=>{let calls=0;assert.equal(await provider({introspect:async()=>{calls++;return response}})('bad'),null);assert.equal(calls,0)});
+test('REG-CIT-ABORT-01',async()=>{const c=new AbortController();c.abort();assert.equal(await provider()(token,{signal:c.signal}),null)});
