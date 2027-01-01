@@ -1,0 +1,2 @@
+# Décision sponsor validée
+Administration Angular native sans redéploiement; catalogue et pratiques personnalisées, imports et suggestions IA validées humainement. SQLite local, PostgreSQL cible après benchmark. Corpus public mutualisé, données privées isolées, déduplication, pagination, index textuel natif. Archivage, partitionnement et stockage documentaire externe uniquement sur mesures IQC. SENTINELLE qualification indépendante. Aucun engagement financier sans accord explicite du sponsor.
