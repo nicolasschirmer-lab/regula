@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 41,
+  "revision": 42,
   "observedOn": "2026-12-31",
   "sourceBlob": "54262c81a4ec3aadb9977aa3006b865f6aa029ee",
   "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/feature/portfolio-registry/data/portfolio-registry.js",
@@ -613,6 +613,60 @@
         "criteria": "API versionnée, quotas, isolation, licences, pilote",
         "status": "Validé PO — à réaliser",
         "source": "https://github.com/nicolasschirmer-lab/BaBanking/blob/72eb51106c334ab4505d4300c625bcfbd5d5ed22/docs/architecture/REGULA-TECH-COMMERCIAL-ROADMAP.md"
+      },
+      {
+        "ref": "REG-FIS-001",
+        "title": "Référentiel fiscal France indépendants",
+        "criteria": "Sources officielles, millésime, dates d'effet, provenance et validation indépendante",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+      },
+      {
+        "ref": "REG-FIS-002",
+        "title": "Éligibilité par régime et statut",
+        "criteria": "Micro, réel BIC/BNC, IR/IS; données manquantes = indéterminé",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+      },
+      {
+        "ref": "REG-FIS-003",
+        "title": "Catalogue fiscal versionné",
+        "criteria": "Charges, amortissements, TVA, crédits, réductions, exonérations; distinguer chaque effet",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+      },
+      {
+        "ref": "REG-FIS-004",
+        "title": "API règles et justification",
+        "criteria": "OpenAPI, version de règle, preuves, scopes, tenant, PQC-READY",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+      },
+      {
+        "ref": "REG-FIS-005",
+        "title": "Veille et régression fiscale",
+        "criteria": "Analyse d'impact, qualification avant publication, historique reproductible",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
+      },
+      {
+        "ref": "REG-FIS-006",
+        "title": "Pack autonome réglementaire",
+        "criteria": "Déploiement sans MERCURE ni BA, export et fournisseur substituable",
+        "priority": "P1",
+        "roadmapSprint": 1,
+        "status": "Validé sponsor — planifié",
+        "source": "https://github.com/nicolasschirmer-lab/regula/blob/3c0d4d4036271eda25e68141a89989c6567e8c56/docs/architecture/DA-FISCAL-INTELLIGENCE.md"
       }
     ],
     "source": "https://github.com/nicolasschirmer-lab/BaBanking/pull/19"
