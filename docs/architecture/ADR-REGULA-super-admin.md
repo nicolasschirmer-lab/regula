@@ -1,0 +1,6 @@
+# ADR — Super administrator
+Status: proposed implementation, sponsor requested superior role.
+REGULA owns application roles; CITADEL authenticates central identities with MFA. Global SUPER_ADMIN is distinct from tenant membership and cannot be granted by tenant administrators. Proposed hierarchy: SUPER_ADMIN, TENANT_ADMIN, DOMAIN_ADMIN, CONTRIBUTOR, READER; scope is explicit, not implicit inheritance.
+Reserved routes: GET /api/v1/super-admin/tenants, POST /api/v1/super-admin/tenants, POST /api/v1/super-admin/administrators, POST /api/v1/super-admin/administrators/revoke, GET /api/v1/super-admin/audit. No routes enabled yet.
+Server-side trusted global role store, explicit bootstrap outside public HTTP, strong MFA and fresh reauthentication for sensitive operations, separate global authorization policy, transactional role revalidation, immutable-by-application audit, no self-promotion, no removal of last active super administrator, no implicit access to private tenant corpus. Global role assignment requires separate controlled procedure. No bypass of sponsor financial approval.
+Acceptance: deny ordinary admins, forged roles, revoked sessions, missing MFA, cross-scope access, self-promotion, last-admin removal, audit failure; allow explicitly authorized operations. Independent Sentinelle qualification and real CITADEL integration before route activation.
