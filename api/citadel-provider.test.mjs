@@ -13,3 +13,8 @@ test('REG-CIT-STORE-01',async()=>assert.equal(await provider({loadMemberships:as
 test('REG-CIT-LATE-EXPIRY-01',async()=>{let time=1000;assert.equal(await provider({now:()=>time,loadMemberships:async()=>{time=2000;return memberships}})(token),null)});
 test('REG-CIT-TOKEN-01',async()=>{let calls=0;assert.equal(await provider({introspect:async()=>{calls++;return response}})('bad'),null);assert.equal(calls,0)});
 test('REG-CIT-ABORT-01',async()=>{const c=new AbortController();c.abort();assert.equal(await provider()(token,{signal:c.signal}),null)});
+test('REG-CIT-EXTRA-BODY-01',async()=>assert.equal(await provider({introspect:async()=>({...response,body:{...response.body,extra:true}})})(token),null));
+test('REG-CIT-EXTRA-PRINCIPAL-01',async()=>assert.equal(await provider({introspect:async()=>({...response,body:{version:1,principal:{...principal,permissions:['admin']}}})})(token),null));
+test('REG-CIT-CLOCK-01',async()=>{for(const value of [NaN,Infinity,-1,1.5])assert.equal(await provider({now:()=>value})(token),null)});
+test('REG-CIT-CLOCK-ROLLBACK-01',async()=>{let time=1000;assert.equal(await provider({now:()=>time,loadMemberships:async()=>{time=999;return memberships}})(token),null)});
+test('REG-CIT-CLOCK-LATE-INVALID-01',async()=>{let time=1000;assert.equal(await provider({now:()=>time,loadMemberships:async()=>{time=NaN;return memberships}})(token),null)});
