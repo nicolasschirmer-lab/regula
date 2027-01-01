@@ -24,7 +24,11 @@ jobs:
       - run: npm run test:all
       - name: REGULA authorization unit tests
         working-directory: api
-        run: node --test authorization.test.mjs identity-adapter.test.mjs access-policy.test.mjs
+        run: |
+          mkdir -p security-evidence
+          node --test --test-reporter=tap authorization.test.mjs identity-adapter.test.mjs access-policy.test.mjs > security-evidence/security.tap
+          cat security-evidence/security.tap
+          python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("security-evidence/security.tap"); pathlib.Path("security-evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
       - name: REGULA API boundary tests
         working-directory: api
         run: |
@@ -59,5 +63,34 @@ jobs:
         with:
           name: regula-api-evidence
           path: api/evidence/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/checkout@v4
+        with:
+          repository: nicolasschirmer-lab/sentinelle
+          ref: 8b94f07bf4df2eceaa76351cb1746eb05902c35d
+          path: security-qualification-engine
+          persist-credentials: false
+      - name: SENTINELLE security unit qualification
+        working-directory: .
+        run: |
+          test "$(git -C security-qualification-engine rev-parse HEAD)" = "8b94f07bf4df2eceaa76351cb1746eb05902c35d"
+          PYTHONPATH=security-qualification-engine python - <<'PY'
+          import hashlib,json,os,pathlib
+          from sentinelle.node_tap import verify_node_tap
+          root=pathlib.Path("api/security-evidence")
+          raw=(root/"security.tap").read_bytes()
+          manifest=json.loads((root/"manifest.json").read_text())
+          if manifest != {"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(raw).hexdigest()}:
+              raise SystemExit("Evidence provenance mismatch")
+          policy=json.loads(pathlib.Path("security-qualification-engine/profiles/regula-security-unit-policy.json").read_text())
+          cases=verify_node_tap(raw.decode("utf-8"),policy["cases"])
+          (root/"verdict.json").write_text(json.dumps({"verdict":"PASS","cases":cases,"candidate":manifest["candidate"],"run":manifest["run"],"reportSha256":manifest["sha256"],"verifier":"8b94f07bf4df2eceaa76351cb1746eb05902c35d"}))
+          print("SENTINELLE PASS",cases)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regula-security-evidence
+          path: api/security-evidence/
           if-no-files-found: error
           retention-days: 7
