@@ -29,6 +29,9 @@ jobs:
           node --test --test-reporter=tap authorization.test.mjs identity-adapter.test.mjs access-policy.test.mjs > security-evidence/security.tap
           cat security-evidence/security.tap
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("security-evidence/security.tap"); pathlib.Path("security-evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
+      - name: REGULA Citadel contract tests
+        working-directory: api
+        run: node --test citadel-provider.test.mjs
       - name: REGULA API boundary tests
         working-directory: api
         run: |
