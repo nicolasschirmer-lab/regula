@@ -22,3 +22,23 @@ jobs:
 
       - run: npx --no-install playwright install --with-deps chromium
       - run: npx --no-install playwright test
+      - uses: actions/checkout@v4
+        with:
+          repository: nicolasschirmer-lab/sentinelle
+          ref: 8b5f169ab618e47093dd8d97d704defdef0b245e
+          path: qualification-engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SENTINELLE browser evidence gate
+        working-directory: .
+        run: |
+          PYTHONPATH="$GITHUB_WORKSPACE/qualification-engine" python - <<'PY'
+          import json
+          from pathlib import Path
+          from sentinelle.universal import verify_browser
+          policy = json.loads(Path("qualification-engine/profiles/regula-angular-policy.json").read_text())
+          report = json.loads(Path("apps/console/test-results/sentinelle-browser.json").read_text())
+          print("SENTINELLE browser gate:", verify_browser(policy, report))
+          PY
