@@ -1,0 +1,2 @@
+# DCT REGULA API
+Node.js 24 HTTP, GET /health/live and /api/v1/capabilities only. Business routes denied 403; unknown routes 404; non-GET 405. No-store JSON, bounded headers and timeouts. OpenAPI 3.1 public success contracts. Seven TAP cases qualified by pinned SENTINELLE verifier, run 53170069466, artifact 18413463016, candidate 311f761b1692d775688953aa682270ca53ecd4fd. Local archive and report hashes verified. No authentication, tenant isolation, engine connection or production authorization. Next REG-ANG-004 CITADEL integration, fail closed until qualified.
