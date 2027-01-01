@@ -9,11 +9,12 @@
       "status": "in-progress",
       "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion",
       "evidence": {
-        "candidate": "fd2b1082164b489496cd37d2a20cb49a08e6389f",
-        "angularRun": 53165765795,
-        "regressionRun": 53165765701,
+        "candidate": "5d123e731c94b0afb0f4ae71aeff1b65597db454",
+        "angularRun": 53165900945,
+        "regressionRun": 53165900954,
         "conclusion": "success",
-        "remaining": "Browser smoke test and independent SENTINELLE qualification"
+        "browserStep": "success",
+        "remaining": "Independent SENTINELLE qualification"
       }
     },
     {
