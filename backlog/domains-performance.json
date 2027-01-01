@@ -1,0 +1,117 @@
+{
+  "sponsorApproved": true,
+  "items": [
+    {
+      "ref": "REG-DOM-001",
+      "title": "Modèle générique domaines et pratiques",
+      "sprint": "S0",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-002",
+      "title": "Administration Angular domaines et sous-domaines",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-003",
+      "title": "Catalogue prédéfini et pratiques personnalisées",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-004",
+      "title": "Sources officielles et règles versionnées",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-005",
+      "title": "Habilitations CITADEL et isolation",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-006",
+      "title": "Audit et historisation",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-007",
+      "title": "Import Excel CSV JSON et suggestions IA validées",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-DOM-008",
+      "title": "Qualification SENTINELLE",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-001",
+      "title": "Modèle de volumétrie et benchmark SQLite/PostgreSQL",
+      "sprint": "S0",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-002",
+      "title": "Déduplication corpus public et isolation privée",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-003",
+      "title": "Pagination et chargement à la demande",
+      "sprint": "S1",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-004",
+      "title": "Indexation textuelle et tests de charge IQC",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-005",
+      "title": "Archivage et partitionnement conditionnels",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    },
+    {
+      "ref": "REG-PERF-006",
+      "title": "Qualification performance SENTINELLE",
+      "sprint": "S2",
+      "priority": "P0",
+      "status": "planned",
+      "criteria": "Preuves versionnées et qualification indépendante; aucun coût sans sponsor"
+    }
+  ]
+}
