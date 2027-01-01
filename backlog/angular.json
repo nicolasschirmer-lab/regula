@@ -40,7 +40,7 @@
       "title": "API REST OpenAPI",
       "sprint": "S0",
       "priority": "P0",
-      "status": "planned",
+      "status": "in-progress",
       "criteria": "Tests et preuves versionnées; qualification indépendante avant fusion"
     },
     {
