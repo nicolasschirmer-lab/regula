@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createIdentityAdapter} from './identity-adapter.mjs';
+const identity={verified:true,revoked:false,subject:'user',memberships:[]};
+test('REG-ID-VALID-01',async()=>{const result=await createIdentityAdapter({verify:async()=>identity})('token');assert.deepEqual(result,identity);assert.notEqual(result,identity)});
+test('REG-ID-ERROR-01',async()=>assert.equal(await createIdentityAdapter({verify:async()=>{throw Error('offline')}})('token'),null));
+test('REG-ID-TIMEOUT-01',async()=>{let signal;const resolve=createIdentityAdapter({timeoutMs:10,verify:(_,options)=>{signal=options.signal;return new Promise(()=>{})}});assert.equal(await resolve('token'),null);assert.equal(signal.aborted,true)});
+test('REG-ID-INVALID-01',async()=>{for(const value of [null,{}, {...identity,verified:false},{...identity,revoked:true},{...identity,revoked:undefined},{...identity,memberships:null},{...identity,subject:''}])assert.equal(await createIdentityAdapter({verify:async()=>value})('token'),null)});
+test('REG-ID-CREDENTIAL-01',async()=>{let calls=0;const resolve=createIdentityAdapter({verify:async()=>{calls++;return identity}});for(const value of [null,'',' ','x'.repeat(16385)])assert.equal(await resolve(value),null);assert.equal(calls,0)});
+test('REG-ID-CONFIG-01',()=>{for(const config of [{},{verify:()=>{},timeoutMs:0},{verify:()=>{},timeoutMs:5001}])assert.throws(()=>createIdentityAdapter(config),TypeError)});
