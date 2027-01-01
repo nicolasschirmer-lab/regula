@@ -24,4 +24,14 @@ jobs:
       - run: npm run test:all
       - name: REGULA API boundary tests
         working-directory: api
-        run: node --test server.test.mjs
+        run: |
+          mkdir -p evidence
+          node --test --test-reporter=tap server.test.mjs > evidence/api.tap
+          cat evidence/api.tap
+          python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("evidence/api.tap"); pathlib.Path("evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regula-api-evidence
+          path: api/evidence/
+          if-no-files-found: error
+          retention-days: 7
