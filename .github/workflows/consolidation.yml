@@ -43,6 +43,9 @@ jobs:
           node --test --test-reporter=tap server.test.mjs > evidence/api.tap
           cat evidence/api.tap
           python -c 'import hashlib,json,os,pathlib; p=pathlib.Path("evidence/api.tap"); pathlib.Path("evidence/manifest.json").write_text(json.dumps({"candidate":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}))'
+      - name: SQLite disk persistence
+        working-directory: api
+        run: node --test membership-persistence.test.mjs
       - uses: actions/checkout@v4
         with:
           repository: nicolasschirmer-lab/sentinelle
