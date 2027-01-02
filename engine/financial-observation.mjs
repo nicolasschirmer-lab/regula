@@ -68,3 +68,6 @@ export function checkFinancialObservationChronology(observation) {
   }
   return result();
 }
+
+// Shared exact timestamp parser for candidate revision history (UTC nanoseconds).
+export { instant as parseFinancialTimestampNs };
